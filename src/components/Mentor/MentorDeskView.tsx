@@ -58,17 +58,17 @@ export const MentorDeskView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
-              <GraduationCap className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <span className="p-2.5 rounded-2xl bg-brand-50 text-brand-600 border border-brand-200/60 shadow-2xs">
+              <GraduationCap className="w-6 h-6" />
             </span>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
                 Mentor Desk: {currentUser.name}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Manage your teaching offers, track learner bookings, and complete sessions to earn time credits.
               </p>
             </div>
@@ -77,7 +77,7 @@ export const MentorDeskView: React.FC = () => {
 
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
+          className="flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white rounded-xl text-xs font-bold transition-all duration-150 shadow-sm hover:shadow-brand-500/20"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Skill Offer</span>
@@ -86,33 +86,33 @@ export const MentorDeskView: React.FC = () => {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
+        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 border border-brand-200/60 flex items-center justify-center font-bold text-sm shadow-2xs">
             <Layers className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-slate-500">Published Offers</p>
-            <p className="text-lg font-extrabold text-slate-900">{myOffers.length} Skills</p>
+            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-400">Published Offers</p>
+            <p className="font-display text-xl font-extrabold text-slate-900 mt-0.5">{myOffers.length} Skills</p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 border border-sky-200/60 flex items-center justify-center font-bold text-sm shadow-2xs">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-slate-500">Upcoming Booked Sessions</p>
-            <p className="text-lg font-extrabold text-slate-900">{bookedCount} Learners</p>
+            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-400">Upcoming Bookings</p>
+            <p className="font-display text-xl font-extrabold text-slate-900 mt-0.5">{bookedCount} Learners</p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200/60 flex items-center justify-center font-bold text-sm shadow-2xs">
             <Coins className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-slate-500">Teaching Credits Earned</p>
-            <p className="text-lg font-extrabold text-emerald-600">+{earnedCredits} Credits</p>
+            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-400">Teaching Credits Earned</p>
+            <p className="font-display text-xl font-extrabold text-emerald-600 mt-0.5">+{earnedCredits} Credits</p>
           </div>
         </div>
       </div>

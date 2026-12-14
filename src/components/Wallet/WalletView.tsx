@@ -40,120 +40,126 @@ export const WalletView: React.FC = () => {
       {/* Wallet Balance Hero Header */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Main Balance Card */}
-        <div className="md:col-span-2 bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col justify-between">
-          <div>
+        <div className="md:col-span-2 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col justify-between border border-slate-800">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(99,102,241,0.18),transparent_50%)] pointer-events-none"></div>
+
+          <div className="relative z-10">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase font-bold tracking-wider text-indigo-300">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-brand-300">
                 Personal Time Credit Wallet
               </span>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+              <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15 backdrop-blur-xs">
                 Member: {currentUser.name}
               </span>
             </div>
 
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-5xl sm:text-6xl font-black tracking-tight text-white">
+            <div className="mt-5 flex items-baseline gap-3">
+              <span className="font-display text-5xl sm:text-6xl font-black tracking-tight text-white">
                 {currentUser.balance}
               </span>
-              <span className="text-lg font-bold text-indigo-200">Time Credits</span>
+              <span className="text-lg font-bold text-brand-200">Time Credits</span>
             </div>
-            <p className="text-xs text-indigo-200 mt-1">
-              1 Time Credit = 1 Hour equivalent of peer exchange value
+            <p className="text-xs text-slate-300 mt-1 max-w-md">
+              1 Time Credit represents exactly 1 hour of peer-to-peer micro-tutoring.
             </p>
           </div>
 
           {/* Ledger Verification Pill */}
-          <div className="mt-6 pt-4 border-t border-indigo-700/60 flex flex-wrap items-center justify-between gap-3">
+          <div className="relative z-10 mt-6 pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {isReconciled ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs font-semibold backdrop-blur-xs">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Ledger Reconciled: 10 Starting + ({sumOfLedger >= 0 ? `+${sumOfLedger}` : sumOfLedger}) = {currentUser.balance} Credits</span>
+                  <span>
+                    Audit Proof: 10 + ({sumOfLedger >= 0 ? `+${sumOfLedger}` : sumOfLedger}) = <strong className="font-mono text-white">{currentUser.balance} Credits</strong> (Verified)
+                  </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-semibold">
-                  <AlertTriangle className="w-4 h-4 text-red-400" />
-                  <span>Ledger Discrepancy Detected!</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-semibold">
+                  <AlertTriangle className="w-4 h-4 text-rose-400" />
+                  <span>Audit Discrepancy Detected!</span>
                 </div>
               )}
             </div>
 
             <button
               onClick={() => exportLedgerCSV()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-bold transition-all duration-150 border border-white/15"
               title="Download CSV audit ledger"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-brand-300" />
               <span>Export CSV</span>
             </button>
           </div>
         </div>
 
         {/* Quick Stats Panel */}
-        <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
-          <h3 className="text-xs uppercase font-bold tracking-wider text-slate-400">
+        <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between space-y-4">
+          <h3 className="text-[11px] uppercase font-bold tracking-wider text-slate-400">
             Account Summary
           </h3>
 
           <div className="space-y-3 divide-y divide-slate-100 text-xs">
-            <div className="flex items-center justify-between pt-2">
-              <span className="text-slate-500">Initial Allocation</span>
-              <span className="font-bold text-slate-800">10 Credits</span>
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-slate-500 font-medium">Initial Grant</span>
+              <span className="font-mono font-bold text-slate-800">10 Credits</span>
             </div>
             <div className="flex items-center justify-between pt-3">
-              <span className="text-slate-500 flex items-center gap-1">
-                <ArrowDownLeft className="w-3.5 h-3.5 text-indigo-600" />
+              <span className="text-slate-500 font-medium flex items-center gap-1.5">
+                <ArrowDownLeft className="w-3.5 h-3.5 text-brand-600" />
                 Teaching Earnings
               </span>
-              <span className="font-bold text-indigo-600">+{totalEarned} Credits</span>
+              <span className="font-mono font-bold text-brand-600">+{totalEarned} Credits</span>
             </div>
             <div className="flex items-center justify-between pt-3">
-              <span className="text-slate-500 flex items-center gap-1">
-                <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
+              <span className="text-slate-500 font-medium flex items-center gap-1.5">
+                <ArrowUpRight className="w-3.5 h-3.5 text-rose-500" />
                 Session Bookings
               </span>
-              <span className="font-bold text-red-600">-{totalSpent} Credits</span>
+              <span className="font-mono font-bold text-rose-600">-{totalSpent} Credits</span>
             </div>
             <div className="flex items-center justify-between pt-3">
-              <span className="text-slate-500 flex items-center gap-1">
+              <span className="text-slate-500 font-medium flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Refunds Recovered
               </span>
-              <span className="font-bold text-emerald-600">+{totalRefunded} Credits</span>
+              <span className="font-mono font-bold text-emerald-600">+{totalRefunded} Credits</span>
             </div>
             <div className="flex items-center justify-between pt-3">
-              <span className="text-slate-500">Active Bookings</span>
-              <span className="font-bold text-slate-900">{activeBookingsCount} / 3 max</span>
+              <span className="text-slate-500 font-medium">Active Bookings</span>
+              <span className="font-mono font-bold text-slate-900">{activeBookingsCount} / 3 max</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
-            Credits are never lost or created. Every transaction is appended to the audit ledger.
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 leading-relaxed font-medium">
+            Credits cannot be minted out of thin air. Every transaction is immutably logged to the ledger.
           </div>
         </div>
       </div>
 
       {/* Transaction Ledger Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
-          <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-indigo-600" />
+      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-brand-50 border border-brand-200/60 flex items-center justify-center text-brand-600">
+              <History className="w-4.5 h-4.5" />
+            </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-sm">Credit Audit Ledger</h3>
-              <p className="text-xs text-slate-500">Full immutable transaction history for this account</p>
+              <h3 className="font-display font-bold text-slate-900 text-sm">Credit Audit Ledger</h3>
+              <p className="text-xs text-slate-500">Immutable transaction log for candidate roll audit</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500">
-              {userLedger.length} Transaction{userLedger.length !== 1 ? 's' : ''}
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs font-mono font-medium text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+              {userLedger.length} record{userLedger.length !== 1 ? 's' : ''}
             </span>
             <button
               onClick={() => exportLedgerCSV()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition border border-indigo-200"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 active:scale-95 text-brand-700 text-xs font-bold transition-all duration-150 border border-brand-200/80 shadow-2xs"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span>Download Ledger (.CSV)</span>
+              <span>Download (.CSV)</span>
             </button>
           </div>
         </div>
@@ -170,12 +176,12 @@ export const WalletView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
-                  <th className="py-3 px-4">Date & Time</th>
-                  <th className="py-3 px-4">Type</th>
-                  <th className="py-3 px-4">Reference / Session</th>
-                  <th className="py-3 px-4">Description</th>
-                  <th className="py-3 px-4 text-right">Credit Change</th>
+                <tr className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200/80 text-[10px]">
+                  <th className="py-3.5 px-4 font-mono">Date & Time</th>
+                  <th className="py-3.5 px-4">Event Type</th>
+                  <th className="py-3.5 px-4">Reference / Session</th>
+                  <th className="py-3.5 px-4">Audit Description</th>
+                  <th className="py-3.5 px-4 text-right font-mono">Amount</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -185,43 +191,43 @@ export const WalletView: React.FC = () => {
                   const isEarning = entry.type === 'EARNING';
 
                   return (
-                    <tr key={entry.id} className="hover:bg-slate-50 transition">
-                      <td className="py-3 px-4 text-slate-600 whitespace-nowrap font-mono">
+                    <tr key={entry.id} className="hover:bg-slate-50/80 transition-colors duration-150">
+                      <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap font-mono text-[11px]">
                         {new Date(entry.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}{' '}
                         <span className="text-slate-400">
                           {new Date(entry.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </td>
 
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                          isBooking ? 'bg-red-50 text-red-700 border border-red-200' :
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase ${
+                          isBooking ? 'bg-rose-50 text-rose-700 border border-rose-200' :
                           isRefund ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                          'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                          'bg-brand-50 text-brand-700 border border-brand-200'
                         }`}>
-                          {isBooking && <ArrowUpRight className="w-3 h-3 text-red-600" />}
+                          {isBooking && <ArrowUpRight className="w-3 h-3 text-rose-600" />}
                           {isRefund && <ArrowDownLeft className="w-3 h-3 text-emerald-600" />}
-                          {isEarning && <Coins className="w-3 h-3 text-indigo-600" />}
+                          {isEarning && <Coins className="w-3 h-3 text-brand-600" />}
                           {entry.type}
                         </span>
                       </td>
 
-                      <td className="py-3 px-4">
-                        <div className="font-mono text-indigo-600 font-bold text-[11px]">
+                      <td className="py-3.5 px-4">
+                        <div className="font-mono text-brand-600 font-bold text-[11px]">
                           {entry.sessionId}
                         </div>
-                        <div className="font-semibold text-slate-800 truncate max-w-xs">
+                        <div className="font-semibold text-slate-800 truncate max-w-xs text-xs">
                           {entry.sessionTitle}
                         </div>
                       </td>
 
-                      <td className="py-3 px-4 text-slate-600 max-w-md truncate">
+                      <td className="py-3.5 px-4 text-slate-600 max-w-md truncate text-xs">
                         {entry.description}
                       </td>
 
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <span className={`font-mono font-bold text-sm ${
-                          entry.amount < 0 ? 'text-red-600' : 'text-emerald-600'
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <span className={`font-mono font-bold text-xs px-2 py-0.5 rounded-md ${
+                          entry.amount < 0 ? 'text-rose-700 bg-rose-50' : 'text-emerald-700 bg-emerald-50'
                         }`}>
                           {entry.amount > 0 ? `+${entry.amount}` : entry.amount} Credits
                         </span>

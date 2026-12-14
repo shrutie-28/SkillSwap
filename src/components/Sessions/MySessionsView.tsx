@@ -85,26 +85,32 @@ export const MySessionsView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-indigo-600" />
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+            <Calendar className="w-6 h-6 text-brand-600" />
             <span>My Booked Learning Sessions</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1 max-w-lg">
             Track upcoming learning sessions, manage cancellations, and review mentors upon completion.
           </p>
         </div>
 
         {/* 2-Hour Cancellation Rule Reminder Card */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 max-w-sm">
-          <div className="flex items-center gap-1.5 font-bold text-slate-800 mb-1">
-            <ShieldCheck className="w-4 h-4 text-indigo-600" />
-            <span>Cancellation Policy Rule</span>
+        <div className="bg-slate-50/90 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 max-w-sm w-full sm:w-auto shadow-2xs">
+          <div className="flex items-center gap-2 font-bold text-slate-800 mb-1.5">
+            <ShieldCheck className="w-4 h-4 text-brand-600" />
+            <span className="text-[11px] uppercase tracking-wider font-bold">Cancellation Policy Rule</span>
           </div>
-          <div className="space-y-0.5 text-[11px]">
-            <p>• <strong>$\ge$ 2 hours before:</strong> 100% full refund</p>
-            <p>• <strong>&lt; 2 hours before:</strong> 50% refund (rounded down)</p>
+          <div className="space-y-1 text-[11px] font-medium">
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span><strong>&ge; 2 hours before:</strong> 100% full credit refund</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span><strong>&lt; 2 hours before:</strong> 50% refund (rounded down)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -156,45 +162,45 @@ export const MySessionsView: React.FC = () => {
             return (
               <div
                 key={booking.id}
-                className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition hover:border-slate-300"
+                className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden transition-all duration-200 hover:border-slate-300 hover:shadow-card"
               >
-                <div className="p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                   {/* Left: Session Info */}
-                  <div className="space-y-1.5 flex-1 min-w-0">
+                  <div className="space-y-2 flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+                      <span className="font-mono text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md border border-brand-200/70">
                         {booking.id}
                       </span>
                       
                       {/* Status Badge */}
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                        isBooked ? 'bg-blue-100 text-blue-800' :
-                        isCompleted ? 'bg-emerald-100 text-emerald-800' :
-                        'bg-slate-100 text-slate-600 line-through'
+                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase ${
+                        isBooked ? 'bg-sky-50 text-sky-700 border border-sky-200' :
+                        isCompleted ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
+                        'bg-slate-100 text-slate-500 line-through border border-slate-200'
                       }`}>
                         {booking.status}
                       </span>
 
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 uppercase tracking-wider">
                         {booking.category}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-base text-slate-900 truncate">
+                    <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 truncate">
                       {booking.offerTitle}
                     </h3>
 
-                    <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-slate-600 pt-1">
-                      <span className="flex items-center gap-1 font-medium">
-                        Mentor: <strong>{booking.mentorName}</strong>
+                    <div className="flex flex-wrap items-center gap-y-1 gap-x-5 text-xs text-slate-600 pt-0.5">
+                      <span className="flex items-center gap-1.5 font-medium">
+                        Instructor: <strong className="text-slate-900">{booking.mentorName}</strong>
                       </span>
-                      <span className="flex items-center gap-1">
+                      <span className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
                         <Clock className="w-3.5 h-3.5 text-slate-400" />
                         {startTime.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })},{' '}
-                        {startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ({booking.duration} mins)
+                        {startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ({booking.duration}m)
                       </span>
-                      <span className="flex items-center gap-1 font-bold text-indigo-700">
-                        <Coins className="w-3.5 h-3.5" />
+                      <span className="flex items-center gap-1 font-mono font-bold text-brand-700">
+                        <Coins className="w-3.5 h-3.5 text-amber-500" />
                         {booking.creditCost} Credits
                       </span>
                     </div>
@@ -206,7 +212,7 @@ export const MySessionsView: React.FC = () => {
                     {isBooked && (
                       <div className="flex items-center gap-3">
                         <div className="text-right hidden sm:block">
-                          <span className="text-[11px] font-semibold text-slate-500 block">
+                          <span className="text-[11px] font-mono text-slate-500 block">
                             {diffHours > 0 
                               ? `Starts in ${diffHours >= 24 ? `${Math.floor(diffHours/24)}d ` : ''}${Math.floor(diffHours % 24)}h ${Math.round((diffHours * 60) % 60)}m` 
                               : 'Session time has arrived'
@@ -219,7 +225,7 @@ export const MySessionsView: React.FC = () => {
 
                         <button
                           onClick={() => setCancellingBooking(booking)}
-                          className="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-xs font-bold transition flex items-center gap-1"
+                          className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition-all duration-150 active:scale-95 flex items-center gap-1.5 shadow-2xs"
                         >
                           <XCircle className="w-3.5 h-3.5" />
                           <span>Cancel Booking</span>
@@ -231,7 +237,7 @@ export const MySessionsView: React.FC = () => {
                     {isCompleted && (
                       <div>
                         {booking.rating ? (
-                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-900">
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-900 shadow-2xs">
                             <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                             <span>Rated {booking.rating} / 5 Stars (Locked)</span>
                           </div>
@@ -241,7 +247,7 @@ export const MySessionsView: React.FC = () => {
                               setSelectedStars(5);
                               setRatingBooking(booking);
                             }}
-                            className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                            className="px-4 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white rounded-xl text-xs font-bold transition-all duration-150 flex items-center gap-1.5 shadow-xs"
                           >
                             <Star className="w-3.5 h-3.5" />
                             <span>Rate Session (1-5★)</span>
@@ -253,8 +259,8 @@ export const MySessionsView: React.FC = () => {
                     {/* If Cancelled: show details */}
                     {isCancelled && (
                       <div className="text-right text-xs">
-                        <span className="font-semibold text-slate-500 block">Session Cancelled</span>
-                        <span className="text-[11px] font-bold text-emerald-600">
+                        <span className="font-semibold text-slate-400 block">Cancelled</span>
+                        <span className="text-[11px] font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 inline-block mt-0.5">
                           +{booking.refundAmount ?? 0} Credits Refunded
                         </span>
                       </div>

@@ -37,28 +37,28 @@ const MainLayout: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-slate-200 bg-white py-6 text-xs text-slate-500">
+      <footer className="mt-auto border-t border-slate-200/90 bg-white py-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="font-extrabold text-slate-900">SkillSwap</span>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-display font-bold text-slate-900">SkillSwap</span>
             <span>•</span>
-            <span>Peer Skill Exchange & Time-Credit Platform</span>
+            <span>Time-Credit Peer Learning Network</span>
             <span>•</span>
-            <span className="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
-              Roll No: {rollNumber}
+            <span className="font-mono font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200/70">
+              Candidate Roll No: {rollNumber}
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsSelfTestOpen(true)}
-              className="text-indigo-600 hover:text-indigo-700 font-semibold flex items-center gap-1"
+              className="text-brand-600 hover:text-brand-700 font-semibold flex items-center gap-1.5 transition"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
               <span>Self-Test Checklist</span>
             </button>
             <span className="text-slate-300">|</span>
-            <span>100% Client-Side LocalStorage Persistence</span>
+            <span>LocalStorage Persistence</span>
           </div>
         </div>
       </footer>
